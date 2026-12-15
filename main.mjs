@@ -89,14 +89,11 @@ if (n * rows.length <= cells * 6) {
   for (let r = 0; r < rows.length; r++) {
     const row = rows[r];
     for (let i = 0; i < row.length; i += 2) tmp[remap[row[i]]] = row[i + 1];
-    let s = '';
-    for (let i = 0; i < n; i++) {
-      if (i) s += ',';
-      const c = tmp[i];
-      if (c !== undefined) {
-        s += c;
-        tmp[i] = undefined;
-      }
+    let s = n ? tmp[0] ?? '' : '';
+    tmp[0] = undefined;
+    for (let i = 1; i < n; i++) {
+      s += ',' + (tmp[i] ?? '');
+      tmp[i] = undefined;
     }
     parts[r + 1] = s + '\n';
   }
